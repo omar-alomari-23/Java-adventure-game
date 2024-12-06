@@ -58,6 +58,7 @@ public enum TokenType {
      * Represents the "move" command.
      */
     MOVE,
+    COMBINE,
 
     /**
      * Represents a preposition such as "on", "with", or "using".
@@ -68,4 +69,5 @@ public enum TokenType {
      * Represents the end of a line or command.
      */
     EOL;
+
 }
