@@ -8,6 +8,11 @@ package org.uob.a2.commands;
  * </p>
  */
 public class CommandErrorException extends Exception {
+    public CommandErrorException(String error)
+    {
+        super(error);
+    }
+
 
 
     /**
@@ -19,4 +24,6 @@ public class CommandErrorException extends Exception {
     public String toString() {
         return "CommandError: " + getMessage();
     }
+
+
 }
