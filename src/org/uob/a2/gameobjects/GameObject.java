@@ -9,6 +9,54 @@ package org.uob.a2.gameobjects;
  * </p>
  */
 public abstract class GameObject {
+
+    public String id;
+    protected String name;
+    protected String description;
+    protected boolean hidden;
+
+    public void setName(String name)
+    {
+        this.name = name;
+    }
+    public String getName()
+    {
+        return name;
+    }
+    public String getId()
+    {
+        return id;
+    }
+    public void setHidden(boolean hidden)
+    {
+        this.hidden = hidden;
+    }
+    public boolean getHidden()
+    {
+        return hidden;
+    }
+    public void setDescription(String description)
+    {
+        this.description = description;
+    }
+    public String getDescription()
+    {
+        return description;
+    }
+
+    GameObject() {
+        this.id = "";
+        this.name = "";
+        this.description = "";
+        this.hidden = false;
+    }
+
+    GameObject(String id, String name, String description, boolean hidden) {
+        this.id = id;
+        this.name = name;
+        this.description = description;
+        this.hidden = hidden;
+    }
    
     /**
      * Returns a string representation of the game object, including its ID, name,
