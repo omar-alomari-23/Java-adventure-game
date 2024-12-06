@@ -11,6 +11,32 @@ import java.util.ArrayList;
  * </p>
  */
 public class Tokeniser {
+    ArrayList<Token> tokens ;
+
+    public Tokeniser() {
+        tokens = new ArrayList<Token>();
+    }
+    public String sanitise(String input) {
+        return input.trim().toLowerCase();
+    }
+    public void tokenise(String input) {
+        tokens.clear();
+        String[] words = sanitise(input).split(" ");
+        for (String word : words) {
+            if (word.isEmpty()) {
+                continue;
+            }
+            TokenType tokenType = Token.getTokenTypeByWord(word);
+            tokens.add(new Token(tokenType, word));
+        }
+        tokens.add(new Token(TokenType.EOL));
+    }
+    public ArrayList<Token> getTokens() {
+        return tokens;
+    }
+
+
+
 
    
 }
