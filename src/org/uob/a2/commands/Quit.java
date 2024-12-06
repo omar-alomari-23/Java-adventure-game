@@ -2,6 +2,8 @@ package org.uob.a2.commands;
 
 import org.uob.a2.gameobjects.*;
 
+import java.util.ArrayList;
+
 /**
  * Represents the quit command, allowing the player to exit the game.
  * 
@@ -11,6 +13,16 @@ import org.uob.a2.gameobjects.*;
  * </p>
  */
 public class Quit extends Command {
+    public Quit()
+    {
+        this.commandType = CommandType.QUIT;
+    }
+    public String execute(GameState gameState)
+    {
+        Player player = gameState.getPlayer();
+        return "Game over:" + player;
+    }
 
- 
+
+
 }
