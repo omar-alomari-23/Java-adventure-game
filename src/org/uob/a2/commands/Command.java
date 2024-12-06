@@ -11,5 +11,16 @@ import org.uob.a2.gameobjects.*;
  * </p>
  */
 public abstract class Command {
+    public CommandType commandType;
+    public String value;
+    public Command()
+    {
+        this.commandType = null;
+        this.value = null;
+    }
+    public CommandType getCommandType() {
+        return commandType;
+    }
+    public abstract String execute(GameState gameState);
 
 }
