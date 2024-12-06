@@ -15,7 +15,31 @@ import org.uob.a2.utils.*;
  * </p>
  */
 public class Map {
-  
+    ArrayList<Room> rooms;
+    Room currentRoom;
+
+    public Map() {
+        this.rooms = new ArrayList<>();
+        this.currentRoom = null;
+    }
+    public Room getCurrentRoom()
+    {
+        return currentRoom;
+    }
+    public void addRoom(Room room)
+    {
+        rooms.add(room);
+    }
+    public void setCurrentRoom(String roomId)
+    {
+        for (Room r : rooms) {
+            if (r.getId().equals(roomId)) {
+                currentRoom = r;
+                return;
+            }
+        }
+    }
+
     /**
      * Returns a string representation of the map, including all rooms.
      *
@@ -26,6 +50,15 @@ public class Map {
         StringBuilder out = new StringBuilder("Map:\n");
         for (Room r : this.rooms) {
             out.append(r.toString()).append("\n");
+        }
+        return out.toString();
+    }
+    public String displayMap()
+    {
+        StringBuilder out = new StringBuilder("Map:\n");
+        out.append("Current Room: ").append(currentRoom.getName()).append("\n");
+        for (Room r : this.rooms) {
+            out.append(r.displayRoom()).append("\n");
         }
         return out.toString();
     }
