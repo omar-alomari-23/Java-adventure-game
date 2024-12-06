@@ -2,7 +2,7 @@ package org.uob.a2.commands;
 
 /**
  * Represents the various types of commands that can be executed in the game.
- * 
+ *
  * <p>
  * Each command type corresponds to a specific player action or game functionality.
  * </p>
@@ -42,9 +42,11 @@ public enum CommandType {
      * Represents a command to display help information.
      */
     HELP,
+    COMBINE,
 
     /**
      * Represents a command to quit the game.
      */
-    QUIT,
+    QUIT;
+
 }
