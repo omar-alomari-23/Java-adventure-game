@@ -26,9 +26,12 @@ public class Tokeniser {
             if (word.isEmpty()) {
                 continue;
             }
+            //return enum data type equivalent to the word
             TokenType tokenType = Token.getTokenTypeByWord(word);
+            //we will put the enum to object of token
             tokens.add(new Token(tokenType, word));
         }
+        //add end of line token
         tokens.add(new Token(TokenType.EOL));
     }
     public ArrayList<Token> getTokens() {

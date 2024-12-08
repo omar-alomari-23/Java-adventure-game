@@ -19,7 +19,7 @@ public class Parser {
         if (tokens.size() == 0) {
             throw new CommandErrorException("No tokens provided");
         }
-
+        //check the first token and create the appropriate command object
         switch (tokens.get(0).getTokenType()) {
             case MOVE:
                 if (tokens.size() < 2) {

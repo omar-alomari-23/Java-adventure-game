@@ -14,7 +14,7 @@ import org.uob.a2.gameobjects.*;
  * including the player, map, rooms, items, equipment, features, and exits.
  * </p>
  */
-public class GameStateFileParser {
+public class  GameStateFileParser {
 
     public static GameState parse(String filePath) throws IOException {
         BufferedReader reader = new BufferedReader(new FileReader(filePath));

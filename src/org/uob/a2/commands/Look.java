@@ -31,7 +31,7 @@ public class Look extends Command {
             for (Item i : gameState.getMap().getCurrentRoom().getItems()) {
 //                if (!i.getHidden())
                     ans+="Name: " + i.getName() +"\n";
-                    ans += i.getDescription() + ", ";
+                    ans += "Description: " +i.getDescription() + ", \n\n";
             }
             return ans;
         }
@@ -41,14 +41,14 @@ public class Look extends Command {
             for (Equipment e : gameState.getMap().getCurrentRoom().getEquipments()) {
 //                if (!e.getHidden()) {
                     ans += "Name: " + e.getName() + "\n";
-                    ans += e.getDescription() + ", ";
+                    ans += "Description: " + e.getDescription() + ", \n\n";
 //                }
             }
             return ans;
         }
        else if (value.equals("room")) {
             Room currentRoom = gameState.getMap().getCurrentRoom();
-            String ans = "you are in room " + currentRoom.getName() + "\n";
+            String ans = "   you are in  room " + currentRoom.getName() + "\n";
             ans += currentRoom.getDescription();
             for (Item i : currentRoom.getItems()) {
 //                if (!i.getHidden())
@@ -62,12 +62,12 @@ public class Look extends Command {
             return ans;
 
         } else if (value.equals("features")) {
-            String ans = "You also see: ";
+            String ans = "You also  see: ";
             ans += "\n";
             for (Feature f : gameState.getMap().getCurrentRoom().getFeatures()) {
 //                if (!f.getHidden()) {
                     ans += "Name: " + f.getName() + "\n";
-                    ans += f.getDescription() + ", ";
+                    ans += "Description: " + f.getDescription() + " \n";
 //                }
             }
 
@@ -75,7 +75,7 @@ public class Look extends Command {
 
 
         } else if (value.equals("exits")) {
-            String ans = "The available exits are:";
+            String ans = "The available exits  are:";
             ans += "\n";
             for (Exit e : gameState.getMap().getCurrentRoom().getExits()) {
 
