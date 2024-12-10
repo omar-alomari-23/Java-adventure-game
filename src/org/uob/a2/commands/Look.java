@@ -26,17 +26,19 @@ public class Look extends Command {
             return "You must specify what you want to look at." + "\n" + "You can look at the room, features, exits, or specific items and equipment.";
         }
         else if (value.equals("item")){
-            String ans = "You see: ";
+            String ans = "Item you see: ";
             ans += "\n";
             for (Item i : gameState.getMap().getCurrentRoom().getItems()) {
 //                if (!i.getHidden())
-                    ans+="Name: " + i.getName() +"\n";
+                    ans +="Name: " + i.getName() +"\n";
                     ans += "Description: " +i.getDescription() + ", \n\n";
             }
+            if(gameState.getMap().getCurrentRoom().getItems().isEmpty())
+                ans+="No items in the room \n";
             return ans;
         }
         else if (value.equals("equipment")) {
-            String ans = "You see: ";
+            String ans = "Equipment you see: ";
             ans += "\n";
             for (Equipment e : gameState.getMap().getCurrentRoom().getEquipments()) {
 //                if (!e.getHidden()) {
@@ -44,25 +46,36 @@ public class Look extends Command {
                     ans += "Description: " + e.getDescription() + ", \n\n";
 //                }
             }
+            if(gameState.getMap().getCurrentRoom().getEquipments().isEmpty())
+                ans+="No equipment in the room\n";
             return ans;
         }
        else if (value.equals("room")) {
             Room currentRoom = gameState.getMap().getCurrentRoom();
-            String ans = "   you are in  room " + currentRoom.getName() + "\n";
-            ans += currentRoom.getDescription();
+            String ans = "Room Name: " + currentRoom.getName() + "\n";
+            ans += "Room Description: " +currentRoom.getDescription() + "\n";
+
+            ans+="Items: \n";
             for (Item i : currentRoom.getItems()) {
 //                if (!i.getHidden())
-                    ans += "\n" + i.getDescription();
+                    ans += i.getDescription()+"\n";
             }
+            if(currentRoom.getItems().isEmpty())
+                ans+="No items in the room \n";
             for (Equipment e : currentRoom.getEquipments()) {
 //                if (!e.getHidden())
-                    ans += "\n" + e.getDescription();
+                    ans +=  e.getDescription()+"\n";
             }
+            if(currentRoom.getEquipments().isEmpty())
+                ans+="No equipment in the room \n";
+
+
+
 
             return ans;
 
         } else if (value.equals("features")) {
-            String ans = "You also  see: ";
+            String ans = "Features you also  see: ";
             ans += "\n";
             for (Feature f : gameState.getMap().getCurrentRoom().getFeatures()) {
 //                if (!f.getHidden()) {
@@ -70,6 +83,8 @@ public class Look extends Command {
                     ans += "Description: " + f.getDescription() + " \n";
 //                }
             }
+            if(gameState.getMap().getCurrentRoom().getFeatures().isEmpty())
+                ans+="No features in the romm";
 
             return ans;
 
@@ -91,8 +106,7 @@ public class Look extends Command {
 
         }
 
-        System.out.println("You do not see a " + value + " here.");
+        System.out.println(value + " is wrong value");
         return "";
-
     }
 }
