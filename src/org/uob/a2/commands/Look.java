@@ -25,7 +25,7 @@ public class Look extends Command {
         if (value == null ){
             return "You must specify what you want to look at." + "\n" + "You can look at the room, features, exits, or specific items and equipment.";
         }
-        else if (value.equals("items")){
+        else if (value.equals("item")){
             String ans = "You see: ";
             ans += "\n";
             for (Item i : gameState.getMap().getCurrentRoom().getItems()) {
@@ -35,7 +35,7 @@ public class Look extends Command {
             }
             return ans;
         }
-        else if (value.equals("equipments")) {
+        else if (value.equals("equipment")) {
             String ans = "You see: ";
             ans += "\n";
             for (Equipment e : gameState.getMap().getCurrentRoom().getEquipments()) {

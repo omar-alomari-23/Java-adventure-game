@@ -31,6 +31,11 @@ public class Parser {
                     throw new CommandErrorException("Incomplete GET command");
                 }
                 return new Get(tokens.get(1).getValue());
+            case EQUIP:
+                if (tokens.size() < 2) {
+                    throw new CommandErrorException("Incomplete EQUIP command");
+                }
+                return new Equip(tokens.get(1).getValue());
             case USE:
                 if (tokens.size() < 4) {
                     throw new CommandErrorException("Incomplete USE command");

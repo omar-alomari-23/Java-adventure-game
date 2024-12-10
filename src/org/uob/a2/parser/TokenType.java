@@ -66,6 +66,12 @@ public enum TokenType {
     PREPOSITION,
 
     /**
+     * Represents the "equip" command.
+     */
+    EQUIP,
+
+
+    /**
      * Represents the end of a line or command.
      */
     EOL;

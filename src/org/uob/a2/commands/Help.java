@@ -62,6 +62,10 @@ public class Help extends Command {
             {
                 return "COMBINE  Command:" + '\n' + "Use the 'combine' command to combine two items into a new item or equipment.";
             }
+            else if (value.equals("equip"))
+            {
+                return "EQUIP Command:" + '\n' + "Use the 'equip' command to equip an item from your inventory to use it.";
+            }
 
             else
             {
@@ -78,7 +82,9 @@ public class Help extends Command {
                 "- STATUS : status <inventory|player|item name|equipment name|map|score>: Check your current status, or inventory; or get more information about a specific item or equipment in your inventory (e.g., ’status player’, ’status inventory’, ’status key’). Also able to display the map and your score.\n" +
                 "- HELP : help <topic>: Display this help information or get help on a specific topic (e.g., ’help move’ or ’help’).\n" +
                 "- COMBINE : combine <item1> and <item2>: Combine two items into a new item or equipment (e.g., ’combine stick and rock’ or ’combine egg and flour’).\n" +
-                "- QUIT : quit: Exit the game.";    }
+                "- EQUIP : equip <equipment name>: Equip an item from your inventory to use it (e.g., 'equip sword').\n" +
+                "- QUIT : quit: Exit the game.";
+    }
 
 
 

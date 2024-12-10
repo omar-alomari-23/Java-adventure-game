@@ -47,7 +47,9 @@ public class Token {
             return TokenType.QUIT;
         } else if (word.equals("combine")) {
             return TokenType.COMBINE;
-        } else if (word.equals("on") || word.equals("with") || word.equals("using")) {
+        } else if (word.equals("equip")) {
+            return TokenType.EQUIP;
+        }else if (word.equals("on") || word.equals("with") || word.equals("using")) {
             return TokenType.PREPOSITION;
         } else {
             return TokenType.VAR;
