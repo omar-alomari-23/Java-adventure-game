@@ -31,6 +31,7 @@ public class Combine extends Command {
                     "A new item created by combining " + item1.getName() + " and " + item2.getName(), false);
 
             gameState.getPlayer().addItem(result);
+
             System.out.println("You combined " + this.item1 + " and " + this.item2 + " so your score increased by 10");
             gameState.getPlayer().setScore(gameState.getPlayer().getScore() + 10);
             return "You combined " + this.item1 + " and " + this.item2 + " to get a new item named " + result.getName();
