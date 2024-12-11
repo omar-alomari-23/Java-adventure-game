@@ -20,7 +20,7 @@ public class Quit extends Command {
     public String execute(GameState gameState)
     {
         Player player = gameState.getPlayer();
-        return "Game  over:" + player;
+        return "Game over: " + player;
     }
 
 

@@ -69,7 +69,8 @@ public class Help extends Command {
 
             else
             {
-                return "No help available for  the topic: " + value;
+
+                return "No help available for the topic: " + value;
             }
         }
 

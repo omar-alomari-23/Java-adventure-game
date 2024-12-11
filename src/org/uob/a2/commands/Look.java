@@ -75,7 +75,7 @@ public class Look extends Command {
             return ans;
 
         } else if (value.equals("features")) {
-            String ans = "Features you also  see: ";
+            String ans = "Features You also see: ";
             ans += "\n";
             for (Feature f : gameState.getMap().getCurrentRoom().getFeatures()) {
 //                if (!f.getHidden()) {
@@ -84,13 +84,13 @@ public class Look extends Command {
 //                }
             }
             if(gameState.getMap().getCurrentRoom().getFeatures().isEmpty())
-                ans+="No features in the romm";
+                ans+="No features in the rome";
 
             return ans;
 
 
         } else if (value.equals("exits")) {
-            String ans = "The available exits  are:";
+            String ans = "The available exits are:";
             ans += "\n";
             for (Exit e : gameState.getMap().getCurrentRoom().getExits()) {
 
