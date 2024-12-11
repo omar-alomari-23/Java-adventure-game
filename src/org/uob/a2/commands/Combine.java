@@ -26,48 +26,48 @@ public class Combine extends Command {
         else if (item2 == null)
             return "You do not have " + this.item2 + " in your inventory.";
         else {
-//            item:d1,stick,A Stick,false
-//            item:d2,rock,A Rock,false
-//            item:d3,rope,A Rope,false
-//            item:d4,coin,A Coin,false
-//            item:d5,book,A Book,false
-
-
-            gameState.getPlayer().removeItem(this.item1);
-            gameState.getPlayer().removeItem(this.item2);
+            // Normalize the order of items
             String item1Name = item1.getName();
             String item2Name = item2.getName();
+
+            if (item1Name.compareTo(item2Name) > 0) {
+                // Swap to ensure alphabetical order
+                String temp = item1Name;
+                item1Name = item2Name;
+                item2Name = temp;
+            }
+
             String resultName = "";
             String resultDescription = "";
 
-            if(item1Name.equals("stick") && item2Name.equals("rock")) {
+            if(item1Name.equals("rock") && item2Name.equals("stick")) {
                 resultName = "axe";
                 resultDescription = "An Axe";
             } else if(item1Name.equals("stick") && item2Name.equals("rope")) {
                 resultName = "ladder";
                 resultDescription = "A Ladder";
-            } else if(item1Name.equals("stick") && item2Name.equals("coin")) {
+            } else if(item1Name.equals("coin") && item2Name.equals("stick")) {
                 resultName = "sword";
                 resultDescription = "A Sword";
-            } else if(item1Name.equals("stick") && item2Name.equals("book")) {
+            } else if(item1Name.equals("book") && item2Name.equals("stick")) {
                 resultName = "wand";
                 resultDescription = "A Wand";
             } else if(item1Name.equals("rock") && item2Name.equals("rope")) {
                 resultName = "net";
                 resultDescription = "A Net";
-            } else if(item1Name.equals("rock") && item2Name.equals("coin")) {
+            } else if(item1Name.equals("coin") && item2Name.equals("rock")) {
                 resultName = "hammer";
                 resultDescription = "A Hammer";
-            } else if(item1Name.equals("rock") && item2Name.equals("book")) {
+            } else if(item1Name.equals("book") && item2Name.equals("rock")) {
                 resultName = "shield";
                 resultDescription = "A Shield";
-            } else if(item1Name.equals("rope") && item2Name.equals("coin")) {
+            } else if(item1Name.equals("coin") && item2Name.equals("rope")) {
                 resultName = "bag";
                 resultDescription = "A Bag";
-            } else if(item1Name.equals("rope") && item2Name.equals("book")) {
+            } else if(item1Name.equals("book") && item2Name.equals("rope")) {
                 resultName = "map";
                 resultDescription = "A Map";
-            } else if(item1Name.equals("coin") && item2Name.equals("book")) {
+            } else if(item1Name.equals("book") && item2Name.equals("coin")) {
                 resultName = "key";
                 resultDescription = "A Key";
             } else {
@@ -75,14 +75,13 @@ public class Combine extends Command {
             }
 
             Equipment result = new Equipment(resultName, resultName, resultDescription, false, null);
-
-//            Item result = new Item(item1.getId() + item2.getId(), item1.getName() + " and " + item2.getName(),
-//                    "A new item created by combining " + item1.getName() + " and " + item2.getName(), false);
-
-//            gameState.getPlayer().addItem(result);
-            gameState.getMap().getCurrentRoom().addEquipment(result);
+            gameState.getPlayer().addEquipment(result);
+            gameState.getPlayer().removeItem(this.item1);
+            gameState.getPlayer().removeItem(this.item2);
             gameState.getPlayer().setScore(gameState.getPlayer().getScore() + 10);
-            return "You combined " + this.item1 + " and " + this.item2 + " so your score increased by 10 and you got a new equipment: " + resultName;
+
+            return "You combined " + this.item1 + " and " + this.item2 +
+                    " so your score increased by 10 and you got a new equipment: " + resultName;
         }
     }
 }

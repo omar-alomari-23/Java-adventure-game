@@ -8,57 +8,75 @@ import org.uob.a2.parser.*;
 import org.uob.a2.utils.*;
 
 /**
- * Main class for the game application. Handles game setup, input parsing, and game execution.
+ * Main class for the game application.
  * 
  * <p>
- * This class initializes the game state, reads user input, processes commands, and maintains the game loop.
+ * This class initializes the game state, sets up input handling,
+ * processes user commands, and maintains the main game loop.
  * </p>
  */
 public class Game {
     public static void main(String[] args) {
         GameState gameState = null;
+
         try {
-            //read all the game data from the file
+            // Load the initial game state from the provided game file
             gameState = GameStateFileParser.parse("src/org/uob/a2/game.txt");
 
             System.out.println("Loading game...\n");
             System.out.println("Game loaded successfully.\n");
-
         } catch (Exception e) {
-            System.out.println("Error while reading game state file: " );
+            // Handle errors during game state initialization
+            System.out.println("Error while reading game state file: ");
             e.printStackTrace();
         }
 
-        //initialize the scanner, tokeniser, and parser
+        // Initialize input handling and parsing tools
         Scanner scanner = new Scanner(System.in);
         Tokeniser tokeniser = new Tokeniser();
         Parser parser = new Parser();
 
+        // Display welcome message and instructions
         System.out.println("Welcome to the game!");
         System.out.println("Type 'help' for a list of commands.");
 
-        //loop to keep the game running till the user quits
+        // Main game loop: runs until the player chooses to quit
         while (true) {
-            System.out.println("please enter a command:");
-            //take input from the user
+            System.out.println("Please enter a command:");
             String input = scanner.nextLine();
-            //split and trim and convert to lower case
-            //convert all words in the command into Token objects and put them in array in tokeniser
+            // Trim, split and lowercase
+            // Tokenize the input into smaller meaningful parts for parsing
             tokeniser.tokenise(input);
+
             try {
-                //parse the tokens into a command object
+                // Parse the tokens into a Command object
                 Command command = parser.parse(tokeniser.getTokens());
-                System.out.println(command.execute(gameState));
-                //if the command is QUIT, exit the game loop
+
+                // Handling for the look room command
+                if (command.getCommandType() == CommandType.LOOK) {
+                    // Fetch and display the current room content
+                    Room currentRoom = gameState.getMap().getCurrentRoom();
+                    printRoomContents(currentRoom);
+                } else {
+                    // Execute other commands and display the result
+                    System.out.println(command.execute(gameState));
+                }
+
+                // Exit the game loop if the command is 'QUIT'
                 if (command.getCommandType() == CommandType.QUIT) {
                     break;
                 }
             } catch (CommandErrorException e) {
+                // Display an error message for invalid commands
                 System.out.println("Error: " + e.getMessage());
             }
         }
-
-
     }
 
+     // Prints the contents of the current room in a formatted way.
+     
+    public static void printRoomContents(Room room) {
+        System.out.println(room.getFormattedContents());
+    }
 }
+

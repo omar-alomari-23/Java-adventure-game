@@ -25,7 +25,7 @@ public class Status extends Command {
         if (value == null)
             return "You must specify what you want to check." + "\n" + "You can check your inventory, equipment, map or score.";
         if (value.equals("inventory")) {
-            String ans = "Your inventory contains:\n";
+            String ans = "Your inventory items contains:\n";
             for (Item item : gameState.getPlayer().getInventory()) {
                 ans += item.getName() + "\n";
             }

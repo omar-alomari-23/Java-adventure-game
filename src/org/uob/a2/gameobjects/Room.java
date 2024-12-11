@@ -2,14 +2,6 @@ package org.uob.a2.gameobjects;
 
 import java.util.ArrayList;
 
-/**
- * Represents a room in the game, which is a type of {@code GameObject}.
- * 
- * <p>
- * Rooms can have items, equipment, features, and exits. They also manage navigation
- * and interactions within the game world.
- * </p>
- */
 public class Room extends GameObject {
     ArrayList<Item> items;
     ArrayList<Equipment> equipment;
@@ -32,21 +24,19 @@ public class Room extends GameObject {
         this.exits = new ArrayList<>();
     }
 
-
-    public ArrayList<Exit> getExits()
-    {
+    public ArrayList<Exit> getExits() {
         return exits;
     }
-    public void addExit(Exit exit)
-    {
+
+    public void addExit(Exit exit) {
         exits.add(exit);
     }
-    public ArrayList<Item> getItems()
-    {
+
+    public ArrayList<Item> getItems() {
         return items;
     }
-    public Item getItem(String id)
-    {
+
+    public Item getItem(String id) {
         for (Item i : items) {
             if (i.getId().equals(id))
                 return i;
@@ -54,88 +44,87 @@ public class Room extends GameObject {
         return null;
     }
 
-    public Item getItemByName(String name)
-    {
+    public Item getItemByName(String name) {
         for (Item i : items) {
             if (i.getName().equals(name))
                 return i;
         }
         return null;
     }
-    public Feature getFeatureByName(String name)
-    {
+
+    public Feature getFeatureByName(String name) {
         for (Feature f : features) {
             if (f.getName().equals(name))
                 return f;
         }
         return null;
     }
-    public ArrayList<Equipment> getEquipments()
-    {
+
+    public ArrayList<Equipment> getEquipments() {
         return equipment;
     }
-    public Equipment getEquipmentByName(String name)
-    {
+
+    public Equipment getEquipmentByName(String name) {
         for (Equipment e : equipment) {
             if (e.getName().equals(name))
                 return e;
         }
         return null;
     }
-    public Equipment getEquipment(String id)
-    {
+
+    public Equipment getEquipment(String id) {
         for (Equipment e : equipment) {
             if (e.getId().equals(id))
                 return e;
         }
         return null;
     }
-    public Exit getExit(String id)
-    {
+
+    public Exit getExit(String id) {
         for (Exit e : exits) {
             if (e.getId().equals(id))
                 return e;
         }
         return null;
     }
-    public Exit getExitByName(String name)
-    {
+
+    public Exit getExitByName(String name) {
         for (Exit e : exits) {
             if (e.getName().equals(name))
                 return e;
         }
         return null;
     }
-    public void addEquipment(Equipment equipment)
-    {
+
+    public void addEquipment(Equipment equipment) {
         this.equipment.add(equipment);
     }
-    public void removeEquipment(Equipment equipment)
-    {
+
+    public void removeEquipment(Equipment equipment) {
         this.equipment.remove(equipment);
     }
-    public Feature getFeature(String id)
-    {
+
+    public Feature getFeature(String id) {
         for (Feature f : features) {
             if (f.getId().equals(id))
                 return f;
         }
         return null;
     }
-    public void addItem(Item item)
-    {
+
+    public void addItem(Item item) {
         items.add(item);
     }
-    public void removeItem(Item item)
-    {
+
+    public void removeItem(Item item) {
         items.remove(item);
     }
-    public ArrayList<Feature> getFeatures()
-    {
+
+    public ArrayList<Feature> getFeatures() {
         return features;
     }
-    public ArrayList<GameObject> getAll()
-    {
+
+    public ArrayList<GameObject> getAll() {
         ArrayList<GameObject> all = new ArrayList<>();
         all.addAll(items);
         all.addAll(equipment);
@@ -143,41 +132,72 @@ public class Room extends GameObject {
         all.addAll(exits);
         return all;
     }
-    public void addFeature(Feature feature)
-    {
+
+    public void addFeature(Feature feature) {
         features.add(feature);
     }
-    public boolean hasItem(String itemName)
-    {
+
+    public boolean hasItem(String itemName) {
         for (Item i : items) {
             if (i.getName().equals(itemName))
                 return true;
         }
         return false;
     }
-    public boolean hasEquipment(String name)
-    {
+
+    public boolean hasEquipment(String name) {
         for (Equipment e : equipment) {
             if (e.getName().equals(name))
                 return true;
         }
         return false;
     }
-    public String displayRoom(){
-        String out = "[" + id + "] Room: " + name + "\nDescription: " + description + "\nThe Exits: ";
 
+    public String displayRoom() {
+        String out = "[" + id + "] Room: " + name + "\nDescription: " + description + "\nThe Exits: ";
         for (Exit e : this.exits) {
-            out += "Exit: " + e.getName() +  " , Next Room: " + e.getNextRoom() + "\n";
+            out += "Exit: " + e.getName() + " , Next Room: " + e.getNextRoom() + "\n";
         }
         return out + "\n";
     }
 
+    public String getFormattedContents() {
+        StringBuilder itemsOutput = new StringBuilder("Items:\n");
+        StringBuilder equipmentOutput = new StringBuilder("Equipment:\n");
 
-    /**
-     * Returns a string representation of the room, including its contents and description.
-     *
-     * @return a string describing the room
-     */
+        if (!this.items.isEmpty()) {
+            for (Item item : this.items) {
+                itemsOutput.append("- ").append(item.getName()).append(": ").append(item.getDescription()).append("\n");
+            }
+        } else {
+            itemsOutput.append("None\n");
+        }
+
+        if (!this.equipment.isEmpty()) {
+            for (Equipment equipment : this.equipment) {
+                equipmentOutput.append("- ").append(equipment.getName()).append(": ").append(equipment.getDescription()).append("\n");
+            }
+        } else {
+            equipmentOutput.append("None\n");
+        }
+
+        return "Room Name: " + this.getName() + "\n" +
+               "Room Description: " + this.getDescription() + "\n\n" +
+               itemsOutput.toString() + "\n" + equipmentOutput.toString();
+    }
+
+    public String getItemsOnly() {
+        StringBuilder itemsOutput = new StringBuilder("Items:\n");
+        if (!this.items.isEmpty()) {
+            for (Item item : this.items) {
+                itemsOutput.append("- ").append(item.getName()).append(": ").append(item.getDescription()).append("\n");
+            }
+        } else {
+            itemsOutput.append("None\n");
+        }
+        return itemsOutput.toString();
+    }
+
     @Override
     public String toString() {
         String out = "[" + id + "] Room: " + name + "\nDescription: " + description + "\nIn the room there is: ";
@@ -195,6 +215,6 @@ public class Room extends GameObject {
         }
         return out + "\n";
     }
-
-
 }
+
+
