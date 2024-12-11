@@ -29,7 +29,6 @@ public class Look extends Command {
             String ans = "Item you see: ";
             ans += "\n";
             for (Item i : gameState.getMap().getCurrentRoom().getItems()) {
-//                if (!i.getHidden())
                     ans +="Name: " + i.getName() +"\n";
                     ans += "Description: " +i.getDescription() + ", \n\n";
             }
@@ -41,10 +40,8 @@ public class Look extends Command {
             String ans = "Equipment you see: ";
             ans += "\n";
             for (Equipment e : gameState.getMap().getCurrentRoom().getEquipments()) {
-//                if (!e.getHidden()) {
                     ans += "Name: " + e.getName() + "\n";
                     ans += "Description: " + e.getDescription() + ", \n\n";
-//                }
             }
             if(gameState.getMap().getCurrentRoom().getEquipments().isEmpty())
                 ans+="No equipment in the room\n";
@@ -57,13 +54,11 @@ public class Look extends Command {
 
             ans+="Items: \n";
             for (Item i : currentRoom.getItems()) {
-//                if (!i.getHidden())
                     ans += i.getDescription()+"\n";
             }
             if(currentRoom.getItems().isEmpty())
                 ans+="No items in the room \n";
             for (Equipment e : currentRoom.getEquipments()) {
-//                if (!e.getHidden())
                     ans +=  e.getDescription()+"\n";
             }
             if(currentRoom.getEquipments().isEmpty())
@@ -78,10 +73,8 @@ public class Look extends Command {
             String ans = "Features You also see: ";
             ans += "\n";
             for (Feature f : gameState.getMap().getCurrentRoom().getFeatures()) {
-//                if (!f.getHidden()) {
                     ans += "Name: " + f.getName() + "\n";
                     ans += "Description: " + f.getDescription() + " \n";
-//                }
             }
             if(gameState.getMap().getCurrentRoom().getFeatures().isEmpty())
                 ans+="No features in the rome";
