@@ -4,7 +4,6 @@ map:r1
         equipment:k0,key,An old rusty key,false,open,c1,rb1,You used the rusty key to open the chest . congratulations!!...
         equipment:k1,bottle,A bottle,false,open,c1,rb1,You used the bottle to open the chest . congratulations!!...
         equipment:k2,hammer,A hammer,false,open,c1,rb1,You used the hammer
-        equipment:k3,axe,An axe,false,open,c1,rb1,You used the axe
         container:c1,chest,A solid oak chest.,false
         container:c2,locker,A locker.,false
         container:c3,drawer,A drawer.,false
